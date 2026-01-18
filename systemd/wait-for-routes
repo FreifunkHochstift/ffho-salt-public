@@ -46,7 +46,7 @@ timeout=30
 
 )&
 
-# WAit for both sub-shells to finish
+# Wait for all sub-shells to finish
 wait
 
 exit 0

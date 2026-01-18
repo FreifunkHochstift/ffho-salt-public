@@ -34,10 +34,8 @@ wait-for-routes.service:
 #
 # Unfuck systemd defaults likely to break stuff
 #
-{% if grains.oscodename == "bullseye" %}
 /etc/systemd/network/90-unfuck-mac-overwrite.link:
   file.managed:
     - source: salt://systemd/90-unfuck-mac-overwrite.link
     - watch_in:
       - cmd: systemctl-daemon-reload
-{% endif %}
