@@ -1,0 +1,8 @@
+X-Repolib-Name: FFHO APT Archive
+Enabled: yes
+Types: deb deb-src
+URIs: http://apt.ffho.net
+Signed-By: /etc/apt/keyrings/ffho-archive-keyring.pgp
+Suites: trixie
+Components: main contrib non-free
+

@@ -26,15 +26,38 @@
   file.directory
 
 # FFHO APT
+
+# Bookworm
+{% if grains['osrelease']|int < 13 %}
 /etc/apt/trusted.gpg.d/ffho.gpg:
   file.managed:
-    - source: salt://apt/ffho.gpg.{{ grains.os }}.{{ grains.oscodename }}
+    - source: salt://apt/ffho-archive-keyring.pgp.{{ grains.os }}.{{ grains.oscodename }}
 
 /etc/apt/sources.list.d/ffho.list:
   file.managed:
     - source: salt://apt/ffho.list.{{ grains.os }}.{{ grains.oscodename }}
     - require:
       - file: /etc/apt/trusted.gpg.d/ffho.gpg
+
+# Trixie
+{% else %}
+/etc/apt/trusted.gpg.d/ffho.gpg:
+  file.absent
+
+/etc/apt/sources.list.d/ffho.list:
+  file.absent
+
+/etc/apt/keyrings/ffho-archive-keyring.pgp:
+  file.managed:
+    - source: salt://apt/ffho-archive-keyring.pgp.{{ grains.os }}.{{ grains.oscodename }}
+
+/etc/apt/sources.list.d/ffho.sources:
+  file.managed:
+    - source: salt://apt/ffho.sources.{{ grains.os }}.{{ grains.oscodename }}
+    - require:
+      - file: /etc/apt/keyrings/ffho-archive-keyring.pgp
+{% endif %}
+
 
 # Salt repo
 /etc/apt/keyrings/salt-archive-keyring.pgp:
