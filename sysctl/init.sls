@@ -10,14 +10,15 @@ reload-sysctl:
     - watch: []
     - name: /sbin/sysctl --system
 
-
+# /etc/sysctl.conf isn't used anymore starting with Trixie
+{% if grains['osrelease']|int < 13 %}
 /etc/sysctl.conf:
   file.managed:
     - source:
-      - salt://sysctl/sysctl.conf.{{ grains.os }}.{{ grains.oscodename }}
       - salt://sysctl/sysctl.conf
     - watch_in:
       - cmd: reload-sysctl
+{% endif %}
 
 
 /etc/sysctl.d/global.conf:
@@ -27,13 +28,12 @@ reload-sysctl:
       - cmd: reload-sysctl
 
 
-{% if 'router' in roles %}
 /etc/sysctl.d/router.conf:
+{% if 'router' in roles %}
   file.managed:
     - source: salt://sysctl/router.conf
     - watch_in:
       - cmd: reload-sysctl
 {% else %}
-/etc/sysctl.d/router.conf:
   file.absent
 {% endif %}
